@@ -1,0 +1,36 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:label="NEXUS AI"
+        android:name="${applicationName}"
+        android:icon="@drawable/nexus_icon_blue"
+        android:allowBackup="false">
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
+        </activity>
+        <activity-alias android:name=".IconBlue" android:enabled="true" android:exported="true" android:icon="@drawable/nexus_icon_blue" android:label="NEXUS AI" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconPurple" android:enabled="false" android:exported="true" android:icon="@drawable/nexus_icon_purple" android:label="NEXUS AI" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconGreen" android:enabled="false" android:exported="true" android:icon="@drawable/nexus_icon_green" android:label="NEXUS AI" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconGold" android:enabled="false" android:exported="true" android:icon="@drawable/nexus_icon_gold" android:label="NEXUS AI" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconRed" android:enabled="false" android:exported="true" android:icon="@drawable/nexus_icon_red" android:label="NEXUS AI" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+        <meta-data android:name="flutterEmbedding" android:value="2" />
+    </application>
+</manifest>

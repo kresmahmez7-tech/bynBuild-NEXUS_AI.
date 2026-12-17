@@ -1,0 +1,34 @@
+name: Build NEXUS AI APK
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Create Android project files
+        run: flutter create --platforms=android --org com.karim --project-name nexus_ai nexus_ai_tmp
+      - name: Prepare Flutter Android scaffold
+        run: |
+          cp -r nexus_ai_tmp/android ./android
+          rm -rf nexus_ai_tmp
+      - name: Configure five switchable launcher icons
+        run: |
+          cp android_patch/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/kotlin/com/karim/nexus_ai
+          cp android_patch/drawable/*.xml android/app/src/main/res/drawable/
+          cp android_patch/MainActivity.kt android/app/src/main/kotlin/com/karim/nexus_ai/MainActivity.kt
+      - name: Get dependencies
+        run: flutter pub get
+      - name: Build APK
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-AI-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
